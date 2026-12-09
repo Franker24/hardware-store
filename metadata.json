@@ -1,0 +1,6 @@
+{
+  "name": "PUNTO FIRME — Plataforma digital para ferreterías",
+  "description": "Plataforma comercial, tienda demostrativa y panel administrativo para ferreterías y casas de herramientas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

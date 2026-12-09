@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punto Firme — Ferretería</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #FAFAF8;
+      --dark: #111;
+      --accent: #E85D04;
+      --gray: #777;
+      --card-bg: #fff;
+    }
+
+    html { scroll-behavior: auto; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--dark);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ═══════════ CUSTOM CURSOR ═══════════ */
+    .cursor-dot,
+    .cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      border-radius: 50%;
+    }
+    .cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid rgba(232,93,4,0.4);
+      transform: translate(-50%, -50%);
+      transition: width 0.3s, height 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .cursor-ring.hover {
+      width: 56px; height: 56px;
+      border-color: var(--accent);
+      background: rgba(232,93,4,0.06);
+    }
+    .cursor-ring.magnetic {
+      width: 72px; height: 72px;
+      border-color: var(--dark);
+      background: rgba(17,17,17,0.03);
+    }
+
+    /* ═══════════ NAV ═══════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.8rem 3rem;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s;
+    }
+    nav.hidden { transform: translateY(-100%); }
+    nav.scrolled {
+      background: rgba(250,250,248,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.85rem;
+      font-weight: 400;
+      letter-spacing: 0.3px;
+      position: relative;
+      display: inline-block;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1.5px;
+      background: var(--accent);
+      transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ═══════════ HERO ═══════════ */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Reactive background gradient */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(232,93,4,0.04), transparent 70%);
+      pointer-events: none;
+      transition: background 0.1s;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 10vw, 8rem);
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -3px;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-title .line {
+      display: block;
+      overflow: hidden;
+    }
+    .hero-title .line span {
+      display: inline-block;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 380px;
+      line-height: 1.6;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      padding: 1rem 2.5rem;
+      background: var(--dark);
+      color: #fff;
+      border: none;
+      border-radius: 100px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 400;
+      cursor: none;
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-cta .arrow {
+      transition: transform 0.3s;
+    }
+    .hero-cta:hover .arrow { transform: translateX(4px); }
+
+    /* Floating tools — reactive to cursor */
+    .float-tool {
+      position: absolute;
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      background: var(--card-bg);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      z-index: 1;
+      will-change: transform;
+      transition: box-shadow 0.3s;
+    }
+    .float-tool:hover {
+      box-shadow: 0 16px 48px rgba(0,0,0,0.1);
+    }
+
+    /* ═══════════ CATEGORIES — 3D TILT ═══════════ */
+    .categories {
+      padding: 10rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+      font-weight: 400;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin-bottom: 3.5rem;
+    }
+
+    .tilt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .tilt-card {
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2.5rem 2rem;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: box-shadow 0.4s;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 24px 64px rgba(0,0,0,0.08);
+    }
+
+    /* Glare effect */
+    .tilt-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(255,255,255,0.8), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+
+    .tilt-icon {
+      font-size: 2.2rem;
+      margin-bottom: auto;
+      transform: translateZ(30px);
+    }
+    .tilt-info {
+      transform: translateZ(20px);
+    }
+    .tilt-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .tilt-count {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    /* ═══════════ PINNED SECTION ═══════════ */
+    .pinned-wrapper {
+      position: relative;
+      height: 300vh;
+    }
+    .pinned-content {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--dark);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3rem;
+      overflow: hidden;
+    }
+
+    .pinned-bg-circle {
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,93,4,0.12), transparent 70%);
+      pointer-events: none;
+    }
+
+    .pinned-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -1px;
+      max-width: 600px;
+      line-height: 1.2;
+      position: relative;
+      z-index: 2;
+    }
+    .pinned-title em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .pinned-steps {
+      margin-top: 5rem;
+      display: flex;
+      gap: 4rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .step {
+      text-align: center;
+      max-width: 180px;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 0 auto 1rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .step.active .step-num {
+      border-color: var(--accent);
+      background: rgba(232,93,4,0.1);
+    }
+    .step p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.5;
+    }
+
+    /* ═══════════ CATEGORIES HORIZONTAL SCROLL ═══════════ */
+    .horizontal-section {
+      padding: 8rem 0;
+      overflow: hidden;
+    }
+    .horizontal-section .section-header {
+      padding: 0 3rem;
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+    }
+    .h-scroll-track {
+      display: flex;
+      gap: 1.2rem;
+      padding: 0 3rem;
+      will-change: transform;
+    }
+    .h-card {
+      flex-shrink: 0;
+      width: 280px;
+      height: 360px;
+      background: var(--card-bg);
+      border-radius: 24px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    }
+    .h-card-icon { font-size: 2.5rem; }
+    .h-card-name { font-size: 1.1rem; font-weight: 700; }
+    .h-card-sub { font-size: 0.8rem; color: var(--gray); margin-top: 0.25rem; }
+
+    /* ═══════════ FOOTER ═══════════ */
+    footer {
+      padding: 4rem 3rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+      border-top: 1px solid rgba(0,0,0,0.05);
+    }
+
+    /* ═══════════ RESPONSIVE ═══════════ */
+    @media (max-width: 768px) {
+      body { cursor: auto; }
+      .cursor-dot, .cursor-ring { display: none; }
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .tilt-grid { grid-template-columns: 1fr; }
+      .float-tool { display: none; }
+      .pinned-steps { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CURSOR -->
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="logo">Punto Firme<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#categorias" data-magnetic>Categorías</a></li>
+      <li><a href="#como-funciona" data-magnetic>Cómo funciona</a></li>
+      <li><a href="#marcas" data-magnetic>Marcas</a></li>
+      <li><a href="#contacto" data-magnetic>Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg"></div>
+    <h1 class="hero-title">
+      <span class="line"><span>Las herramientas</span></span>
+      <span class="line"><span>correctas.</span></span>
+    </h1>
+    <p class="hero-sub">Para cada proyecto. Atención personalizada y presupuesto por WhatsApp.</p>
+    <button class="hero-cta" data-magnetic>Ver catálogo <span class="arrow">→</span></button>
+
+    <!-- Floating tools (cursor-reactive) -->
+    <div class="float-tool" data-depth="0.3" style="top:18%; left:10%;">🔨</div>
+    <div class="float-tool" data-depth="0.5" style="top:25%; right:12%;">🔧</div>
+    <div class="float-tool" data-depth="0.2" style="bottom:22%; left:15%;">🪛</div>
+    <div class="float-tool" data-depth="0.4" style="bottom:18%; right:8%;">📐</div>
+    <div class="float-tool" data-depth="0.6" style="top:55%; left:5%;">⚡</div>
+    <div class="float-tool" data-depth="0.35" style="top:60%; right:5%;">🎨</div>
+    <div class="float-tool" data-depth="0.45" style="top:12%; left:40%;">🔩</div>
+    <div class="float-tool" data-depth="0.25" style="bottom:30%; right:30%;">🪵</div>
+  </section>
+
+  <!-- CATEGORIES 3D TILT -->
+  <section class="categories" id="categorias">
+    <p class="section-label">Explorá</p>
+    <h2 class="section-title">Categorías</h2>
+    <div class="tilt-grid">
+      <div class="tilt-card" data-tilt>
+        <span class="tilt-icon">🔨</span>
+        <div class="tilt-info">
+          <p class="tilt-name">Herramientas manuales</p>
+          <p class="tilt-count">+240 productos</p>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <span class="tilt-icon">⚡</span>
+        <div class="tilt-info">
+          <p class="tilt-name">Herramientas eléctricas</p>
+          <p class="tilt-count">+180 productos</p>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <span class="tilt-icon">🔩</span>
+        <div class="tilt-info">
+          <p class="tilt-name">Tornillería y fijaciones</p>
+          <p class="tilt-count">+320 productos</p>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <span class="tilt-icon">💡</span>
+        <div class="tilt-info">
+          <p class="tilt-name">Electricidad</p>
+          <p class="tilt-count">+150 productos</p>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <span class="tilt-icon">🚿</span>
+        <div class="tilt-info">
+          <p class="tilt-name">Plomería y sanitarios</p>
+          <p class="tilt-count">+95 productos</p>
+        </div>
+      </div>
+      <div class="tilt-card" data-tilt>
+        <span class="tilt-icon">🎨</span>
+        <div class="tilt-info">
+          <p class="tilt-name">Pinturería</p>
+          <p class="tilt-count">+80 productos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PINNED SCROLL SECTION -->
+  <div class="pinned-wrapper" id="como-funciona">
+    <div class="pinned-content">
+      <div class="pinned-bg-circle"></div>
+      <p class="section-label" style="color:var(--accent)">Simple</p>
+      <h2 class="pinned-title">Pedí lo que necesitás.<br><em>Te lo llevamos a la obra.</em></h2>
+      <div class="pinned-steps">
+        <div class="step" data-step="0">
+          <div class="step-num">1</div>
+          <p>Elegí los productos del catálogo o consultanos por WhatsApp</p>
+        </div>
+        <div class="step" data-step="1">
+          <div class="step-num">2</div>
+          <p>Confirmamos precio, stock y condiciones de venta</p>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-num">3</div>
+          <p>Retirás en el local o te lo entregamos donde necesites</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HORIZONTAL SCROLL — MARCAS -->
+  <section class="horizontal-section" id="marcas">
+    <div class="section-header">
+      <p class="section-label">Trabajamos con</p>
+      <h2 class="section-title">Marcas</h2>
+    </div>
+    <div class="h-scroll-track">
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Bosch</p><p class="h-card-sub">Herramientas eléctricas</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Makita</p><p class="h-card-sub">Herramientas eléctricas</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">DeWalt</p><p class="h-card-sub">Herramientas eléctricas</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Schneider</p><p class="h-card-sub">Electricidad</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Fischer</p><p class="h-card-sub">Fijaciones</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Sika</p><p class="h-card-sub">Adhesivos y selladores</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Stanley</p><p class="h-card-sub">Herramientas manuales</p></div></div>
+      <div class="h-card"><span class="h-card-icon">🏭</span><div><p class="h-card-name">Wurth</p><p class="h-card-sub">Fijaciones</p></div></div>
+    </div>
+  </section>
+
+  <footer id="contacto">
+    <p>Punto Firme Ferretería — Buenos Aires, Argentina</p>
+    <p style="margin-top:0.5rem">Las herramientas correctas. Para cada proyecto.</p>
+  </footer>
+
+  <!-- LIBS -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.0/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/animejs@4.0.0/dist/anime.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // ═══════════ LENIS SMOOTH SCROLL ═══════════
+    const lenis = new Lenis({ lerp: 0.08 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    // ═══════════ CUSTOM CURSOR ═══════════
+    if (!isTouch && !prefersReduced) {
+      const dot = document.querySelector('.cursor-dot');
+      const ring = document.querySelector('.cursor-ring');
+      let mouseX = 0, mouseY = 0;
+      let ringX = 0, ringY = 0;
+
+      document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+
+        // Update hero bg
+        const hero = document.querySelector('.hero');
+        const rect = hero.getBoundingClientRect();
+        if (mouseY < rect.bottom) {
+          hero.style.setProperty('--mouse-x', ((mouseX - rect.left) / rect.width * 100) + '%');
+          hero.style.setProperty('--mouse-y', ((mouseY - rect.top) / rect.height * 100) + '%');
+        }
+      });
+
+      // Lerp ring for smooth follow
+      function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+      }
+      animateRing();
+
+      // Hover states
+      document.querySelectorAll('a, button, .tilt-card, .float-tool').forEach(el => {
+        el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+        el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+      });
+    }
+
+    // ═══════════ MAGNETIC ELEMENTS ═══════════
+    if (!isTouch && !prefersReduced) {
+      document.querySelectorAll('[data-magnetic]').forEach(el => {
+        const strength = 0.3;
+        el.addEventListener('mousemove', e => {
+          const rect = el.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          gsap.to(el, {
+            x: x * strength,
+            y: y * strength,
+            duration: 0.4,
+            ease: 'power3.out'
+          });
+          document.querySelector('.cursor-ring').classList.add('magnetic');
+        });
+        el.addEventListener('mouseleave', () => {
+          gsap.to(el, {
+            x: 0, y: 0,
+            duration: 0.7,
+            ease: 'elastic.out(1, 0.4)'
+          });
+          document.querySelector('.cursor-ring').classList.remove('magnetic');
+        });
+      });
+    }
+
+    // ═══════════ FLOATING TOOLS — CURSOR REACTIVE ═══════════
+    if (!isTouch && !prefersReduced) {
+      const tools = document.querySelectorAll('.float-tool');
+      const hero = document.querySelector('.hero');
+
+      hero.addEventListener('mousemove', e => {
+        const rect = hero.getBoundingClientRect();
+        const cx = (e.clientX - rect.left - rect.width / 2) / rect.width;
+        const cy = (e.clientY - rect.top - rect.height / 2) / rect.height;
+
+        tools.forEach(tool => {
+          const depth = parseFloat(tool.dataset.depth) || 0.3;
+          const x = cx * depth * 60;
+          const y = cy * depth * 60;
+          gsap.to(tool, {
+            x: x, y: y,
+            rotation: cx * depth * 15,
+            duration: 0.8,
+            ease: 'power2.out'
+          });
+        });
+      });
+
+      hero.addEventListener('mouseleave', () => {
+        tools.forEach(tool => {
+          gsap.to(tool, { x: 0, y: 0, rotation: 0, duration: 1, ease: 'elastic.out(1, 0.5)' });
+        });
+      });
+
+      // Idle float animation
+      tools.forEach((tool, i) => {
+        gsap.to(tool, {
+          y: `+=${8 + i * 2}`,
+          duration: 2 + i * 0.3,
+          repeat: -1,
+          yoyo: true,
+          ease: 'sine.inOut',
+          delay: i * 0.2
+        });
+      });
+    }
+
+    // ═══════════ 3D TILT CARDS ═══════════
+    if (!isTouch && !prefersReduced) {
+      document.querySelectorAll('[data-tilt]').forEach(card => {
+        const maxTilt = 12;
+
+        card.addEventListener('mousemove', e => {
+          const rect = card.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+
+          const rotateY = (x - 0.5) * maxTilt * 2;
+          const rotateX = (0.5 - y) * maxTilt * 2;
+
+          gsap.to(card, {
+            rotateX, rotateY,
+            transformPerspective: 800,
+            duration: 0.4,
+            ease: 'power2.out'
+          });
+
+          card.style.setProperty('--glare-x', x * 100 + '%');
+          card.style.setProperty('--glare-y', y * 100 + '%');
+        });
+
+        card.addEventListener('mouseleave', () => {
+          gsap.to(card, {
+            rotateX: 0, rotateY: 0,
+            duration: 0.7,
+            ease: 'elastic.out(1, 0.5)'
+          });
+        });
+      });
+    }
+
+    // ═══════════ NAV HIDE / SHOW ═══════════
+    let lastScroll = 0;
+    const nav = document.getElementById('nav');
+    lenis.on('scroll', ({ scroll }) => {
+      nav.classList.toggle('scrolled', scroll > 80);
+      if (scroll > lastScroll && scroll > 200) {
+        nav.classList.add('hidden');
+      } else {
+        nav.classList.remove('hidden');
+      }
+      lastScroll = scroll;
+    });
+
+    // ═══════════ HERO REVEAL ═══════════
+    const lines = gsap.utils.toArray('.hero-title .line span');
+    gsap.set(lines, { yPercent: 110 });
+    gsap.to(lines, {
+      yPercent: 0,
+      duration: 1.4,
+      stagger: 0.15,
+      ease: 'power4.out',
+      delay: 0.4
+    });
+
+    gsap.from('.hero-sub, .hero-cta', {
+      opacity: 0, y: 30,
+      duration: 1, delay: 1, stagger: 0.15,
+      ease: 'power3.out'
+    });
+
+    // Float tools entrance
+    gsap.from('.float-tool', {
+      opacity: 0, scale: 0,
+      duration: 0.8,
+      stagger: 0.08,
+      delay: 1.2,
+      ease: 'back.out(1.7)'
+    });
+
+    // ═══════════ CATEGORIES REVEAL ═══════════
+    gsap.from('.tilt-card', {
+      y: 80, opacity: 0,
+      duration: 0.9,
+      stagger: 0.1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: '.tilt-grid',
+        start: 'top 80%'
+      }
+    });
+
+    // ═══════════ PINNED SECTION — SCRUB STEPS ═══════════
+    const steps = gsap.utils.toArray('.step');
+    const stepNums = gsap.utils.toArray('.step-num');
+
+    // Pin the section
+    gsap.to('.pinned-content', {
+      scrollTrigger: {
+        trigger: '.pinned-wrapper',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1,
+        pin: false // we use sticky CSS instead
+      }
+    });
+
+    // Animate steps based on scroll progress
+    const pinnedTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: '.pinned-wrapper',
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 1
+      }
+    });
+
+    pinnedTl
+      .fromTo('.pinned-title', { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.5 })
+      .fromTo('.pinned-steps', { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3 }, '-=0.2')
+      // Activate each step
+      .add(() => steps[0]?.classList.add('active'), '-=0.1')
+      .to({}, { duration: 0.3 })
+      .add(() => { steps[0]?.classList.remove('active'); steps[1]?.classList.add('active'); })
+      .to({}, { duration: 0.3 })
+      .add(() => { steps[1]?.classList.remove('active'); steps[2]?.classList.add('active'); });
+
+    // ═══════════ HORIZONTAL SCROLL ═══════════
+    const track = document.querySelector('.h-scroll-track');
+    const trackWidth = track.scrollWidth - window.innerWidth;
+
+    gsap.to(track, {
+      x: -trackWidth,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '.horizontal-section',
+        start: 'top top',
+        end: () => '+=' + trackWidth,
+        scrub: 1,
+        pin: true
+      }
+    });
+
+    // ═══════════ CTA SPRING (Anime.js) ═══════════
+    const cta = document.querySelector('.hero-cta');
+    if (cta && !isTouch) {
+      cta.addEventListener('mouseenter', () =>
+        anime({ targets: cta, scale: 1.06, duration: 300, easing: 'spring(1, 80, 10, 0)' })
+      );
+      cta.addEventListener('mouseleave', () =>
+        anime({ targets: cta, scale: 1, duration: 400, easing: 'spring(1, 80, 10, 0)' })
+      );
+    }
+
+    // ═══════════ REDUCED MOTION ═══════════
+    if (prefersReduced) {
+      gsap.globalTimeline.timeScale(100);
+      lenis.destroy();
+    }
+  </script>
+</body>
+</html>   

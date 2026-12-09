@@ -1,0 +1,22 @@
+export const BRAND_CONFIG = {
+  serviceName: 'PUNTO FIRME',
+  serviceDescriptor: 'Catálogo digital para ferreterías',
+  serviceTagline: 'Tienda demostrativa y panel administrativo interactivo para ferreterías.',
+  demoStoreId: 'demo',
+  demoStoreSlug: 'punto-firme',
+  demoStoreName: 'Ferretería PUNTO FIRME',
+  demoStoreTagline: 'Las herramientas correctas. Para cada proyecto.',
+  demoStripLabel: 'Tienda demostrativa interactiva · Catálogo de ejemplo editable',
+  adminDemoNotice: 'Modo demostración · Los cambios impactan en vivo en este navegador.',
+  images: {
+    logo: '/assets/aistudio/image_20538ad2.png',
+    heroTools: '/assets/aistudio/fa158aaf-3469-41c3-a5b5-e793839a22f4_9123856e.webp',
+    heroStore: '/assets/aistudio/c9cdb111-f81f-45ed-b7a8-9e0cc6b9a412_f7105396.webp',
+    heroWorkshopWall: '/assets/aistudio/pexels-trudinphotography-20744242_5c884e24.jpg',
+    heroKit: '/src/assets/images/hero_hardware_kit_1795808684627.jpg',
+    powerDrill: '/src/assets/images/studio_power_drill_1795808684977.jpg',
+    handTools: '/src/assets/images/studio_hand_tools_1795808685360.jpg',
+    angleGrinder: '/src/assets/images/studio_angle_grinder_1795808685494.jpg',
+    fastenersKit: '/src/assets/images/studio_fasteners_kit_1795808687007.jpg',
+  },
+} as const;

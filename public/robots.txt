@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /para-ferreterias
+Disallow: /demo
+Disallow: /demo/
+Disallow: /demo/admin
+
+Sitemap: /sitemap.xml

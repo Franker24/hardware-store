@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F7F7F5;
+  --color-paper-deep: #EBEBE6;
+  --color-surface: #FFFFFF;
+  --color-ink: #111214;
+  --color-muted: #56585E;
+  --color-muted-soft: #757880;
+  --color-accent: #F5C400;
+  --color-accent-ink: #8C6800;
+  --color-accent-soft: #FFF4B8;
+  --color-line: #E2E3E7;
+  --color-sage: #1E7E48;
+  --color-sage-ink: #146336;
+  --color-sage-soft: #E6F4EC;
+  --color-danger: #C9302C;
+  --color-warning: #B57600;
+  --color-whatsapp: #16A34A;
+
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono, code, kbd, pre {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Custom cursor active ONLY when JS verifies fine pointer & reduced-motion=no-preference */
+html.pf-custom-cursor,
+html.pf-custom-cursor a,
+html.pf-custom-cursor button,
+html.pf-custom-cursor [role="button"] {
+  cursor: none !important;
+}
+
+/* Safe GSAP reveal defaults: content is NEVER trapped invisible if GSAP fails */
+html.pf-gsap-ready [data-reveal="pending"] {
+  opacity: 0;
+}
+
+/* Native dialog & drawer styling */
+dialog.pf-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 24px 48px -24px rgba(36, 39, 34, 0.35);
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+}
+
+dialog.pf-dialog::backdrop {
+  background: rgba(36, 39, 34, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+dialog.pf-drawer {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 24px 48px -24px rgba(36, 39, 34, 0.35);
+}
+
+dialog.pf-drawer::backdrop {
+  background: rgba(36, 39, 34, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+/* Editorial typography helpers */
+.text-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 1rem + 5.2vw, 5.75rem);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text-display-l {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 1rem + 3.8vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.875rem, 1.15rem + 2.2vw, 2.875rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 1rem + 1.4vw, 2.125rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text-label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar clean styling for horizontal snap rails */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none !important;
+  }
+}

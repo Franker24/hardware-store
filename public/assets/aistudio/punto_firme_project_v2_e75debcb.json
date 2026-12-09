@@ -1,0 +1,1195 @@
+{
+  "project": {
+    "name": "PUNTO FIRME",
+    "type": "Ferretería tradicional y herramientas",
+    "market": "Argentina",
+    "language": "es-AR",
+    "currency": "ARS",
+    "business_model": "Catálogo comercial con consultas y presupuestos por WhatsApp",
+    "checkout": false,
+    "cart": "No definido para la primera versión; la referencia visual muestra un icono de carrito, pero el alcance funcional prioriza consultas",
+    "data_status": "Proyecto conceptual basado en referencias visuales; comercio, inventario, precios y condiciones todavía no verificados",
+    "product_positioning": "Solución digital comercial para ferreterías: sitio público, catálogo, cotizador y administración",
+    "delivery_model": "Servicio comercializable personalizado por ferretería, con arquitectura preparada para evolución SaaS",
+    "selected_scope": {
+      "commercial_landing": true,
+      "demonstration_storefront": true,
+      "functional_demo_dashboard": true,
+      "saas_ready_architecture": true,
+      "production_multi_tenant": false
+    },
+    "demo_store": {
+      "name": "PUNTO FIRME",
+      "type": "Ferretería tradicional y herramientas",
+      "is_demo_tenant": true,
+      "data": "Datos ficticios y demostrativos; reemplazar por información real al contratar"
+    },
+    "business_goal": "Mostrar a propietarios de ferreterías una solución profesional que puedan contratar y personalizar para su comercio"
+  },
+  "reference_analysis": {
+    "image_1": {
+      "section": "Inicio / cabecera comercial",
+      "observed_elements": [
+        "Barra superior de navegación color turquesa",
+        "Enlaces Inicio, Productos, Ofertas y Dónde estamos",
+        "Iconos de búsqueda y carrito",
+        "Marca y eslogan centrados en una franja clara",
+        "Banner promocional ancho con fotografía de herramientas",
+        "Bloque lateral de beneficios: envíos, retiro en local y descuentos",
+        "Controles de carrusel",
+        "Acceso flotante a WhatsApp"
+      ],
+      "content_to_adapt": [
+        "Reemplazar la identidad de Ferretería Express por PUNTO FIRME",
+        "Usar promociones y fotografías propias o autorizadas",
+        "Mostrar solo modalidades de envío y retiro confirmadas por el comercio",
+        "Mantener búsqueda y carrito únicamente si se define su comportamiento real"
+      ],
+      "campaign_text_seen": "FERRECYBER 2026 / hasta 50% OFF / extensión hasta el 06-12",
+      "campaign_status": "Referencia visual temporal; no publicar como promoción vigente sin confirmación"
+    },
+    "image_2": {
+      "section": "Ofertas / grilla de productos",
+      "observed_elements": [
+        "Título centrado Ofertas en Set",
+        "Grilla de cuatro columnas en escritorio",
+        "Tarjetas blancas con borde fino y esquinas redondeadas",
+        "Imagen de producto en la parte superior",
+        "Etiqueta circular de porcentaje de descuento",
+        "Separador horizontal rojo",
+        "Nombre y modelo del producto",
+        "Precio anterior tachado",
+        "Precio promocional destacado",
+        "Precio alternativo por transferencia o depósito",
+        "Información de cuotas sin interés"
+      ],
+      "offer_fields": [
+        "discount_percent",
+        "image",
+        "name",
+        "brand",
+        "model",
+        "regular_price",
+        "sale_price",
+        "transfer_price",
+        "installments_count",
+        "installment_amount",
+        "valid_until"
+      ],
+      "pricing_note": "Los precios y promociones observados pertenecen a la captura de referencia y no deben tratarse como precios actuales de PUNTO FIRME."
+    },
+    "html_reference": {
+      "sections_observed": [
+        "Navegación fija que cambia al hacer scroll",
+        "Hero con titular, descripción y CTA",
+        "Categorías en grilla",
+        "Sección de proceso comercial con scroll prolongado",
+        "Marcas en carrusel horizontal",
+        "Footer"
+      ],
+      "interactions_observed": [
+        "Cursor personalizado para dispositivos con mouse",
+        "Cursor reactivo al pasar por elementos interactivos",
+        "Efecto magnético en enlaces y botones",
+        "Gradiente del hero reactivo al puntero",
+        "Herramientas flotantes con movimiento parallax",
+        "Tarjetas de categorías con inclinación 3D y efecto de luz",
+        "Animación de entrada del titular",
+        "Revelado escalonado de categorías",
+        "Sección de pasos vinculada al scroll",
+        "Desplazamiento horizontal de marcas",
+        "Navegación que se oculta al bajar y reaparece al subir",
+        "Compatibilidad contemplada con prefers-reduced-motion"
+      ],
+      "libraries_seen": [
+        "GSAP",
+        "GSAP ScrollTrigger",
+        "Lenis",
+        "Anime.js"
+      ],
+      "implementation_note": "Tomar como referencia funcional; adaptar y optimizar para React, responsive y accesibilidad."
+    }
+  },
+  "brand": {
+    "name": "PUNTO FIRME",
+    "descriptor": "Ferretería",
+    "tagline": "Las herramientas correctas. Para cada proyecto.",
+    "status": "Nombre conceptual pendiente de validación comercial",
+    "visual_direction": "Editorial Minimal",
+    "palette": {
+      "background": "#F4F1E9",
+      "surface": "#FFFFFF",
+      "text": "#242722",
+      "secondary_text": "#77746D",
+      "accent": "#D97736",
+      "border": "#D8D5CC",
+      "secondary_accent": "#788174"
+    },
+    "fonts": {
+      "headings": "Space Grotesk",
+      "body": "Inter",
+      "technical": "IBM Plex Mono"
+    }
+  },
+  "navigation": [
+    {
+      "label": "Inicio",
+      "path": "/",
+      "purpose": "Página principal"
+    },
+    {
+      "label": "Productos",
+      "path": "/productos",
+      "purpose": "Catálogo con categorías, búsqueda y filtros"
+    },
+    {
+      "label": "Ofertas",
+      "path": "/ofertas",
+      "purpose": "Promociones y productos destacados"
+    },
+    {
+      "label": "Dónde estamos",
+      "path": "/ubicacion",
+      "purpose": "Dirección, horarios y mapa"
+    }
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "name": "Inicio",
+      "sections": [
+        "Header y navegación",
+        "Identidad de marca y eslogan",
+        "Hero o carrusel promocional",
+        "Beneficios comerciales confirmados",
+        "Accesos a categorías principales",
+        "Productos destacados",
+        "Ofertas seleccionadas",
+        "Marcas",
+        "Cómo comprar o solicitar presupuesto",
+        "Información del comercio",
+        "Ubicación y contacto",
+        "Footer"
+      ]
+    },
+    {
+      "id": "products",
+      "name": "Productos",
+      "sections": [
+        "Título y descripción del catálogo",
+        "Buscador",
+        "Filtros por categoría y marca",
+        "Ordenamiento",
+        "Grilla de productos",
+        "Ficha o detalle de producto",
+        "CTA para consultar por WhatsApp"
+      ]
+    },
+    {
+      "id": "offers",
+      "name": "Ofertas",
+      "sections": [
+        "Título de promociones",
+        "Promoción principal opcional",
+        "Grilla de productos en oferta",
+        "Descuento porcentual",
+        "Precio regular y promocional",
+        "Precio por transferencia si aplica",
+        "Financiación si está confirmada",
+        "Vigencia de cada promoción"
+      ]
+    },
+    {
+      "id": "location",
+      "name": "Dónde estamos",
+      "sections": [
+        "Dirección del local",
+        "Mapa",
+        "Horarios",
+        "Teléfono y WhatsApp",
+        "Indicaciones de llegada"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "herramientas-manuales",
+      "name": "Herramientas manuales",
+      "examples": [
+        "Martillos",
+        "Destornilladores",
+        "Pinzas y alicates",
+        "Llaves",
+        "Serruchos",
+        "Cintas métricas",
+        "Niveles"
+      ]
+    },
+    {
+      "id": "herramientas-electricas",
+      "name": "Herramientas eléctricas",
+      "examples": [
+        "Taladros",
+        "Atornilladores",
+        "Amoladoras",
+        "Rotomartillos",
+        "Lijadoras",
+        "Sierras",
+        "Pistolas de calor"
+      ]
+    },
+    {
+      "id": "accesorios-herramientas",
+      "name": "Accesorios para herramientas",
+      "examples": [
+        "Mechas",
+        "Discos de corte",
+        "Puntas",
+        "Hojas de sierra",
+        "Lijas",
+        "Mandriles"
+      ]
+    },
+    {
+      "id": "tornilleria-fijaciones",
+      "name": "Tornillería y fijaciones",
+      "examples": [
+        "Tornillos",
+        "Bulones",
+        "Tuercas",
+        "Arandelas",
+        "Clavos",
+        "Tarugos",
+        "Anclajes",
+        "Abrazaderas"
+      ]
+    },
+    {
+      "id": "electricidad",
+      "name": "Electricidad e iluminación",
+      "examples": [
+        "Cables",
+        "Enchufes",
+        "Tomacorrientes",
+        "Interruptores",
+        "Térmicas",
+        "Disyuntores",
+        "Lámparas LED"
+      ]
+    },
+    {
+      "id": "plomeria",
+      "name": "Plomería y sanitarios",
+      "examples": [
+        "Caños",
+        "Codos",
+        "Tees",
+        "Uniones",
+        "Flexibles",
+        "Llaves de paso",
+        "Cintas de teflón"
+      ]
+    },
+    {
+      "id": "pintureria",
+      "name": "Pinturería y accesorios",
+      "examples": [
+        "Pinturas",
+        "Esmaltes",
+        "Antióxidos",
+        "Barnices",
+        "Rodillos",
+        "Pinceles",
+        "Espátulas"
+      ]
+    },
+    {
+      "id": "adhesivos-selladores",
+      "name": "Adhesivos y selladores",
+      "examples": [
+        "Adhesivos epoxi",
+        "Siliconas",
+        "Selladores acrílicos",
+        "Espuma de poliuretano",
+        "Pegamentos para PVC"
+      ]
+    },
+    {
+      "id": "albanileria",
+      "name": "Albañilería y construcción",
+      "examples": [
+        "Cucharas",
+        "Llanas",
+        "Fratachos",
+        "Baldes",
+        "Palas",
+        "Picos",
+        "Carretillas"
+      ]
+    },
+    {
+      "id": "seguridad",
+      "name": "Seguridad y protección personal",
+      "examples": [
+        "Guantes",
+        "Lentes",
+        "Protectores auditivos",
+        "Máscaras",
+        "Cascos",
+        "Botines"
+      ]
+    },
+    {
+      "id": "jardineria",
+      "name": "Jardinería y mantenimiento",
+      "examples": [
+        "Palas",
+        "Rastrillos",
+        "Tijeras de poda",
+        "Mangueras",
+        "Conectores",
+        "Hachas"
+      ]
+    },
+    {
+      "id": "cerrajeria-herrajes",
+      "name": "Cerrajería y herrajes",
+      "examples": [
+        "Candados",
+        "Cerraduras",
+        "Bisagras",
+        "Pasadores",
+        "Manijas",
+        "Cerrojos"
+      ]
+    }
+  ],
+  "brands": [
+    {
+      "name": "Bosch",
+      "specialty": "Herramientas eléctricas y accesorios",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Makita",
+      "specialty": "Herramientas eléctricas",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "DeWalt",
+      "specialty": "Herramientas eléctricas",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Stanley",
+      "specialty": "Herramientas manuales",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "INGCO",
+      "specialty": "Herramientas manuales, eléctricas y accesorios",
+      "status": "Marca visible en la referencia de ofertas; no confirma relación comercial con Punto Firme"
+    },
+    {
+      "name": "Black+Decker",
+      "specialty": "Herramientas eléctricas y domésticas",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Total Tools",
+      "specialty": "Herramientas",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Einhell",
+      "specialty": "Herramientas eléctricas",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Bahco",
+      "specialty": "Herramientas manuales",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Bremen",
+      "specialty": "Herramientas y accesorios",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Schneider Electric",
+      "specialty": "Electricidad",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Sica",
+      "specialty": "Electricidad",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Sika",
+      "specialty": "Adhesivos y selladores",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Fischer",
+      "specialty": "Fijaciones y anclajes",
+      "status": "Candidata; confirmar disponibilidad"
+    },
+    {
+      "name": "Würth",
+      "specialty": "Fijaciones y consumibles",
+      "status": "Candidata; confirmar disponibilidad"
+    }
+  ],
+  "product_schema": {
+    "required": [
+      "id",
+      "name",
+      "category_id",
+      "description",
+      "image",
+      "brand",
+      "availability"
+    ],
+    "optional": [
+      "model",
+      "sku",
+      "specifications",
+      "regular_price",
+      "sale_price",
+      "transfer_price",
+      "discount_percent",
+      "installments",
+      "promotion_valid_until"
+    ],
+    "fields": {
+      "id": "Identificador único",
+      "name": "Nombre comercial",
+      "category_id": "ID de la categoría",
+      "description": "Descripción breve",
+      "image": "Ruta o URL de imagen",
+      "brand": "Marca",
+      "model": "Modelo",
+      "sku": "Código de producto",
+      "availability": "Disponible, consultar o sin stock",
+      "specifications": "Objeto con atributos técnicos según producto",
+      "regular_price": "Precio regular en ARS",
+      "sale_price": "Precio promocional en ARS",
+      "transfer_price": "Precio por transferencia o depósito, si aplica",
+      "discount_percent": "Porcentaje de descuento",
+      "installments": "Cantidad y valor de cuotas, solo si está confirmado",
+      "promotion_valid_until": "Fecha de fin de promoción"
+    }
+  },
+  "sample_offers_from_reference": [
+    {
+      "id": "ref-ingco-kit-combo",
+      "name": "Set taladro + amoladora + rotomartillo",
+      "brand": "INGCO",
+      "model": "COSLI241198-4",
+      "discount_percent": 15,
+      "regular_price_ars": 832654.97,
+      "sale_price_ars": 707757.0,
+      "transfer_price_ars": 566205.6,
+      "installments": {
+        "count": 6,
+        "amount_ars": 117959.5
+      },
+      "source": "Captura de referencia; no es oferta confirmada de Punto Firme"
+    },
+    {
+      "id": "ref-ingco-precision-set",
+      "name": "Set destornillador de precisión + accesorios",
+      "brand": "INGCO",
+      "model": "HKSDB0458",
+      "discount_percent": 15,
+      "regular_price_ars": 33581.13,
+      "sale_price_ars": 28544.0,
+      "transfer_price_ars": 22835.2,
+      "installments": {
+        "count": 6,
+        "amount_ars": 4757.33
+      },
+      "source": "Captura de referencia; no es oferta confirmada de Punto Firme"
+    },
+    {
+      "id": "ref-ingco-pliers-set",
+      "name": "Set alicate combinado y corte diagonal",
+      "brand": "INGCO",
+      "model": "HKPS28216",
+      "discount_percent": 15,
+      "regular_price_ars": 23428.26,
+      "sale_price_ars": 19914.0,
+      "transfer_price_ars": 15931.2,
+      "installments": {
+        "count": 6,
+        "amount_ars": 3319.0
+      },
+      "source": "Captura de referencia; no es oferta confirmada de Punto Firme"
+    },
+    {
+      "id": "ref-ingco-multitool-kit",
+      "name": "Set x15 accesorios para multiherramienta",
+      "brand": "INGCO",
+      "model": "AKTMT1502",
+      "discount_percent": 10,
+      "regular_price_ars": 35264.84,
+      "sale_price_ars": 31738.0,
+      "transfer_price_ars": 25390.4,
+      "installments": {
+        "count": 6,
+        "amount_ars": 5289.67
+      },
+      "source": "Captura de referencia; no es oferta confirmada de Punto Firme"
+    }
+  ],
+  "commercial_flow": [
+    {
+      "step": 1,
+      "title": "Elegí el producto",
+      "description": "Explorá el catálogo o consultá directamente por WhatsApp."
+    },
+    {
+      "step": 2,
+      "title": "Confirmamos los detalles",
+      "description": "El comercio confirma precio, stock y condiciones de venta."
+    },
+    {
+      "step": 3,
+      "title": "Retirá o coordiná la entrega",
+      "description": "Retiro o envío únicamente según las opciones reales del comercio."
+    }
+  ],
+  "contact": {
+    "address": null,
+    "city": null,
+    "province": null,
+    "whatsapp": null,
+    "phone": null,
+    "email": null,
+    "instagram": null,
+    "facebook": null,
+    "business_hours": null,
+    "google_maps_url": null,
+    "shipping_policy": null,
+    "pickup_available": null,
+    "payment_methods": [],
+    "note": "Completar con datos reales antes de publicar."
+  },
+  "functional_requirements": {
+    "search": true,
+    "category_filters": true,
+    "brand_filters": true,
+    "sorting": true,
+    "product_detail": true,
+    "whatsapp_product_inquiry": true,
+    "quote_request": true,
+    "promotions": true,
+    "store_location": true,
+    "online_payment": false,
+    "checkout": false,
+    "stock_confirmation": "Manual por el comercio salvo integración futura",
+    "commercial_landing": true,
+    "demonstration_storefront": true,
+    "demonstration_admin_dashboard": true,
+    "functional_demo_crud": true,
+    "multi_tenant_production": false,
+    "tenant_ready_data_model": true,
+    "quote_builder_multiple_products": true,
+    "admin_authentication_production": false,
+    "real_database": false
+  },
+  "motion_reference": {
+    "hero": [
+      "Revelado de titular",
+      "Entrada escalonada de CTA",
+      "Imagen con máscara"
+    ],
+    "navigation": [
+      "Header sticky",
+      "Cambio de fondo al desplazarse",
+      "Menú responsive"
+    ],
+    "categories": [
+      "Entrada escalonada",
+      "Inclinación 3D opcional en desktop"
+    ],
+    "brands": [
+      "Carrusel horizontal"
+    ],
+    "process": [
+      "Pasos resaltados durante el scroll"
+    ],
+    "global": [
+      "Transiciones sutiles",
+      "Respeto de prefers-reduced-motion",
+      "Sin efectos invasivos en móvil"
+    ]
+  },
+  "pending_confirmations": [
+    "Nombre comercial definitivo y disponibilidad de la marca PUNTO FIRME",
+    "Dirección y datos de contacto del comercio",
+    "Marcas realmente comercializadas",
+    "Productos y stock real",
+    "Precios, descuentos y vigencia de promociones",
+    "Medios de pago y financiación",
+    "Envíos y retiro en local",
+    "Definir si se necesita carrito o solo consultas por WhatsApp",
+    "Definir nombre comercial definitivo del producto o servicio ofrecido",
+    "Definir propuesta y precios reales de los servicios para ferreterías",
+    "Definir formulario y canal de captación de potenciales clientes",
+    "Definir si la demo permitirá reiniciar los datos de ejemplo",
+    "Elegir backend y base de datos para una futura versión multiempresa",
+    "Definir autenticación, roles y permisos para producción",
+    "Definir política de dominios, alojamiento, mantenimiento y soporte"
+  ],
+  "metadata": {
+    "document_name": "PUNTO FIRME — Master Project Specification",
+    "schema_version": "2.0.0",
+    "updated_at": "2026-11-27",
+    "purpose": "Definición funcional, comercial y arquitectónica para una demo comercializable preparada para evolucionar a SaaS",
+    "status": "Demo funcional en desarrollo; no es todavía un SaaS multiempresa en producción"
+  },
+  "product_architecture": {
+    "product_name": "PUNTO FIRME",
+    "architecture_status": "SaaS-ready demo",
+    "experiences": [
+      {
+        "id": "commercial_landing",
+        "name": "Landing comercial",
+        "base_path": "/para-ferreterias",
+        "audience": "Dueños y responsables de ferreterías interesados en contratar el servicio",
+        "goal": "Generar contactos y solicitudes de propuesta",
+        "sections": [
+          "Hero con propuesta de valor",
+          "Problemas habituales de una ferretería sin catálogo digital",
+          "Presentación de la solución",
+          "Beneficios comerciales",
+          "Funcionalidades principales",
+          "Vista previa de la tienda demo",
+          "Vista previa del dashboard",
+          "Proceso de contratación e implementación",
+          "Planes o modalidades de servicio",
+          "Preguntas frecuentes",
+          "Formulario de contacto o solicitud de propuesta",
+          "CTA de WhatsApp"
+        ],
+        "primary_ctas": [
+          "Ver tienda demo",
+          "Solicitar una propuesta"
+        ]
+      },
+      {
+        "id": "storefront_demo",
+        "name": "Tienda demostrativa",
+        "base_path": "/demo",
+        "audience": "Clientes finales que compran o consultan en una ferretería",
+        "goal": "Demostrar una experiencia comercial completa sin checkout online",
+        "sections": [
+          "Inicio y navegación",
+          "Banner promocional",
+          "Categorías",
+          "Productos destacados",
+          "Ofertas",
+          "Marcas",
+          "Proceso de compra o consulta",
+          "Ubicación y contacto"
+        ],
+        "features": [
+          "Catálogo navegable",
+          "Búsqueda por nombre, código o marca",
+          "Filtros por categoría y marca",
+          "Ordenamiento",
+          "Detalle de producto",
+          "Cotizador múltiple",
+          "Consulta individual por WhatsApp",
+          "Promociones",
+          "Información de disponibilidad demostrativa"
+        ]
+      },
+      {
+        "id": "admin_demo",
+        "name": "Dashboard administrativo",
+        "base_path": "/demo/admin",
+        "audience": "Dueño o administrador de la ferretería",
+        "goal": "Demostrar cómo se administra el contenido y la actividad comercial",
+        "modules": [
+          {
+            "id": "overview",
+            "name": "Resumen",
+            "path": "/demo/admin",
+            "features": [
+              "Indicadores demostrativos",
+              "Productos publicados",
+              "Productos con bajo stock simulado",
+              "Consultas recibidas de ejemplo",
+              "Ofertas activas",
+              "Actividad reciente"
+            ]
+          },
+          {
+            "id": "products",
+            "name": "Productos",
+            "path": "/demo/admin/productos",
+            "features": [
+              "Listado",
+              "Búsqueda",
+              "Filtros",
+              "Crear",
+              "Editar",
+              "Eliminar",
+              "Publicar y despublicar",
+              "Carga de imagen de demostración"
+            ]
+          },
+          {
+            "id": "categories",
+            "name": "Categorías",
+            "path": "/demo/admin/categorias",
+            "features": [
+              "Crear",
+              "Editar",
+              "Eliminar",
+              "Ordenar",
+              "Activar y desactivar"
+            ]
+          },
+          {
+            "id": "brands",
+            "name": "Marcas",
+            "path": "/demo/admin/marcas",
+            "features": [
+              "Crear",
+              "Editar",
+              "Eliminar",
+              "Asociar productos"
+            ]
+          },
+          {
+            "id": "offers",
+            "name": "Ofertas",
+            "path": "/demo/admin/ofertas",
+            "features": [
+              "Crear promoción",
+              "Definir descuento",
+              "Definir vigencia",
+              "Activar y desactivar",
+              "Asociar productos"
+            ]
+          },
+          {
+            "id": "quotes",
+            "name": "Consultas y presupuestos",
+            "path": "/demo/admin/consultas",
+            "features": [
+              "Listado de solicitudes de ejemplo",
+              "Detalle de solicitud",
+              "Productos y cantidades",
+              "Estado de seguimiento",
+              "Datos de contacto"
+            ]
+          },
+          {
+            "id": "store_settings",
+            "name": "Configuración del comercio",
+            "path": "/demo/admin/configuracion",
+            "features": [
+              "Nombre y descripción",
+              "Logo demostrativo",
+              "WhatsApp",
+              "Dirección",
+              "Horarios",
+              "Redes sociales",
+              "Opciones de entrega y retiro"
+            ]
+          }
+        ],
+        "demo_behavior": {
+          "authentication": "No se requiere autenticación real en la demo inicial; puede utilizarse una entrada de demostración claramente identificada",
+          "data_persistence": "Estado local o almacenamiento de demostración según implementación; no representa persistencia multiusuario de producción",
+          "mutations": "Las operaciones CRUD deben funcionar dentro de la demo y reflejarse en las vistas conectadas durante la sesión",
+          "sample_data": true
+        }
+      }
+    ],
+    "future_multi_tenant": {
+      "status": "Preparado conceptualmente; fuera del alcance de implementación inicial",
+      "public_route_pattern": "/t/:storeSlug",
+      "admin_route_pattern": "/admin",
+      "tenant_model": "Cada comercio representa un tenant con configuración, catálogo, usuarios, consultas y recursos separados",
+      "tenant_configuration": [
+        "store_id",
+        "slug",
+        "business_name",
+        "logo",
+        "brand_colors",
+        "contact",
+        "address",
+        "business_hours",
+        "social_links",
+        "shipping_options",
+        "payment_information",
+        "domain_settings"
+      ],
+      "isolation_requirements": [
+        "Cada registro comercial debe estar asociado a un store_id",
+        "Las consultas de un comercio no deben ser visibles para otro",
+        "Los usuarios deben tener permisos y pertenencia a un comercio",
+        "Las imágenes y archivos deben organizarse por comercio",
+        "Las reglas de autorización deben validarse en backend"
+      ],
+      "future_capabilities": [
+        "Alta y configuración de comercios",
+        "Autenticación y recuperación de acceso",
+        "Roles y permisos",
+        "Planes y suscripciones",
+        "Dominio o subdominio personalizado",
+        "Aislamiento de datos por tenant",
+        "Backups y auditoría",
+        "Integración de pagos si el modelo comercial lo requiere"
+      ]
+    }
+  },
+  "route_map": [
+    {
+      "path": "/para-ferreterias",
+      "experience": "commercial_landing",
+      "description": "Landing de captación comercial"
+    },
+    {
+      "path": "/demo",
+      "experience": "storefront_demo",
+      "description": "Inicio de la ferretería demostrativa"
+    },
+    {
+      "path": "/demo/productos",
+      "experience": "storefront_demo",
+      "description": "Catálogo completo"
+    },
+    {
+      "path": "/demo/categoria/:slug",
+      "experience": "storefront_demo",
+      "description": "Categoría y productos asociados"
+    },
+    {
+      "path": "/demo/producto/:slug",
+      "experience": "storefront_demo",
+      "description": "Detalle de producto"
+    },
+    {
+      "path": "/demo/ofertas",
+      "experience": "storefront_demo",
+      "description": "Promociones"
+    },
+    {
+      "path": "/demo/marcas",
+      "experience": "storefront_demo",
+      "description": "Directorio de marcas"
+    },
+    {
+      "path": "/demo/presupuesto",
+      "experience": "storefront_demo",
+      "description": "Cotizador múltiple"
+    },
+    {
+      "path": "/demo/ubicacion",
+      "experience": "storefront_demo",
+      "description": "Ubicación y contacto"
+    },
+    {
+      "path": "/demo/admin",
+      "experience": "admin_demo",
+      "description": "Dashboard"
+    },
+    {
+      "path": "/demo/admin/productos",
+      "experience": "admin_demo",
+      "description": "Gestión de productos"
+    },
+    {
+      "path": "/demo/admin/categorias",
+      "experience": "admin_demo",
+      "description": "Gestión de categorías"
+    },
+    {
+      "path": "/demo/admin/marcas",
+      "experience": "admin_demo",
+      "description": "Gestión de marcas"
+    },
+    {
+      "path": "/demo/admin/ofertas",
+      "experience": "admin_demo",
+      "description": "Gestión de ofertas"
+    },
+    {
+      "path": "/demo/admin/consultas",
+      "experience": "admin_demo",
+      "description": "Gestión de consultas"
+    },
+    {
+      "path": "/demo/admin/configuracion",
+      "experience": "admin_demo",
+      "description": "Configuración del comercio"
+    },
+    {
+      "path": "/t/:storeSlug",
+      "experience": "future_multi_tenant",
+      "description": "Ruta pública futura por comercio"
+    },
+    {
+      "path": "/admin",
+      "experience": "future_multi_tenant",
+      "description": "Panel futuro autenticado por comercio"
+    }
+  ],
+  "data_model": {
+    "entities": [
+      {
+        "name": "Store",
+        "purpose": "Comercio o tenant",
+        "key_fields": [
+          "id",
+          "slug",
+          "name",
+          "logo",
+          "contact",
+          "address",
+          "settings"
+        ]
+      },
+      {
+        "name": "User",
+        "purpose": "Usuario administrativo futuro",
+        "key_fields": [
+          "id",
+          "store_id",
+          "name",
+          "email",
+          "role"
+        ]
+      },
+      {
+        "name": "Product",
+        "purpose": "Producto del catálogo",
+        "key_fields": [
+          "id",
+          "store_id",
+          "category_id",
+          "brand_id",
+          "name",
+          "slug",
+          "sku",
+          "description",
+          "images",
+          "specifications",
+          "availability",
+          "prices",
+          "published"
+        ]
+      },
+      {
+        "name": "Category",
+        "purpose": "Categoría y subcategoría",
+        "key_fields": [
+          "id",
+          "store_id",
+          "name",
+          "slug",
+          "parent_id",
+          "sort_order",
+          "active"
+        ]
+      },
+      {
+        "name": "Brand",
+        "purpose": "Marca fabricante",
+        "key_fields": [
+          "id",
+          "store_id",
+          "name",
+          "logo",
+          "description"
+        ]
+      },
+      {
+        "name": "Promotion",
+        "purpose": "Oferta comercial",
+        "key_fields": [
+          "id",
+          "store_id",
+          "product_ids",
+          "discount_percent",
+          "start_at",
+          "end_at",
+          "active"
+        ]
+      },
+      {
+        "name": "QuoteRequest",
+        "purpose": "Solicitud de presupuesto",
+        "key_fields": [
+          "id",
+          "store_id",
+          "customer_name",
+          "customer_contact",
+          "items",
+          "message",
+          "status",
+          "created_at"
+        ]
+      },
+      {
+        "name": "StoreSettings",
+        "purpose": "Configuración pública del comercio",
+        "key_fields": [
+          "store_id",
+          "whatsapp",
+          "phone",
+          "address",
+          "hours",
+          "social_links",
+          "shipping",
+          "pickup"
+        ]
+      }
+    ],
+    "relationships": [
+      "Store tiene muchos Products",
+      "Store tiene muchas Categories",
+      "Store tiene muchas Brands",
+      "Store tiene muchas Promotions",
+      "Store recibe muchas QuoteRequests",
+      "Product pertenece a una Category y opcionalmente a una Brand",
+      "Promotion puede asociarse a uno o varios Products",
+      "User pertenece a un Store en la futura versión multiempresa"
+    ]
+  },
+  "demo_data_policy": {
+    "all_demo_content_must_be_identifiable": true,
+    "do_not_present_as_verified": [
+      "Dirección",
+      "Teléfono",
+      "WhatsApp",
+      "Horarios",
+      "Stock",
+      "Precios vigentes",
+      "Promociones vigentes",
+      "Distribución oficial de marcas",
+      "Envíos y retiro",
+      "Medios de pago y financiación"
+    ],
+    "sample_offer_prices_are_reference_only": true,
+    "sample_offer_note": "Los importes y promociones de las capturas son datos de referencia y no deben publicarse como ofertas actuales del comercio demo."
+  },
+  "implementation_plan": [
+    {
+      "phase": 1,
+      "name": "Base del producto y sistema de navegación",
+      "deliverables": [
+        "Estructura React",
+        "Rutas separadas",
+        "Componentes compartidos",
+        "Datos JSON tipados",
+        "Responsive base"
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Tienda demostrativa",
+      "deliverables": [
+        "Inicio",
+        "Catálogo",
+        "Categorías",
+        "Detalle de producto",
+        "Ofertas",
+        "Marcas",
+        "Cotizador",
+        "Ubicación",
+        "WhatsApp"
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Dashboard funcional de demostración",
+      "deliverables": [
+        "Resumen",
+        "CRUD de productos",
+        "CRUD de categorías",
+        "CRUD de marcas",
+        "CRUD de promociones",
+        "Consultas de ejemplo",
+        "Configuración de tienda"
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Landing comercial",
+      "deliverables": [
+        "Propuesta de valor",
+        "Beneficios",
+        "Funcionalidades",
+        "Vistas de demo",
+        "Proceso de contratación",
+        "Planes",
+        "Formulario de contacto"
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Motion, calidad y publicación",
+      "deliverables": [
+        "Animaciones de entrada",
+        "Interacciones",
+        "Accesibilidad",
+        "SEO",
+        "Optimización de imágenes",
+        "Responsive QA",
+        "Deploy"
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Evolución SaaS futura",
+      "deliverables": [
+        "Backend",
+        "Base de datos",
+        "Autenticación",
+        "Multi-tenancy",
+        "Roles",
+        "Aislamiento de datos",
+        "Dominios por comercio",
+        "Suscripciones si corresponde"
+      ]
+    }
+  ],
+  "technical_direction": {
+    "frontend": [
+      "React",
+      "TypeScript",
+      "Vite"
+    ],
+    "styling": [
+      "Tailwind CSS"
+    ],
+    "motion": [
+      "GSAP",
+      "GSAP ScrollTrigger",
+      "Framer Motion",
+      "Lenis"
+    ],
+    "icons": [
+      "Lucide React"
+    ],
+    "routing": "React Router",
+    "data_for_demo": "JSON tipado y estado de aplicación; persistencia local opcional para la demostración",
+    "future_backend": "Elegir e implementar cuando se defina la primera contratación real; no asumir que ya existe",
+    "architecture_principles": [
+      "Separar landing comercial, tienda y dashboard",
+      "Mantener componentes reutilizables",
+      "Separar datos de presentación",
+      "Preparar entidades con store_id desde el diseño del modelo",
+      "No simular seguridad real con controles exclusivamente frontend",
+      "No presentar datos ficticios como información comercial verificada"
+    ]
+  }
+}
