@@ -2,7 +2,7 @@ import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { FaBolt, FaShieldHalved, FaTruckFast } from 'react-icons/fa6';
-import { LuArrowRight, LuChevronLeft, LuChevronRight, LuPause, LuPlay, LuTag } from 'react-icons/lu';
+import { LuArrowRight, LuTag } from 'react-icons/lu';
 import { Link } from 'react-router-dom';
 import { ensureGsapSetup } from '../../animations/gsap.setup';
 import { BRAND_CONFIG } from '../../config/brand.config';
@@ -39,7 +39,6 @@ export function HeroPromo() {
   const slideImgRefs = useRef<Array<HTMLImageElement | null>>([]);
 
   const [slideIdx, setSlideIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
 
   const activePromos = useMemo(() => promotions.filter((p) => isPromotionActive(p)), [promotions]);
   const bestPromo = activePromos[0];
@@ -217,15 +216,12 @@ export function HeroPromo() {
   );
 
   useEffect(() => {
-    if (reducedMotion || paused) return;
+    if (reducedMotion) return;
     const timer = window.setInterval(() => {
       setSlideIdx((i) => (i + 1) % slides.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(timer);
-  }, [paused, reducedMotion, slides.length]);
-
-  const prevSlide = () => setSlideIdx((i) => (i - 1 + slides.length) % slides.length);
-  const nextSlide = () => setSlideIdx((i) => (i + 1) % slides.length);
+  }, [reducedMotion, slides.length]);
 
   const quickCategories = useMemo(
     () => categories.filter((c) => c.active).slice(0, 5),
@@ -276,9 +272,7 @@ export function HeroPromo() {
 
       {/* Contenido comercial sobre el slider full-screen */}
       <div className="relative z-30 mx-auto w-full max-w-[1400px] flex-1 px-4 sm:px-8 lg:px-12 pt-8 pb-6 sm:pt-14 sm:pb-9 flex flex-col justify-between gap-8">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 my-auto">
-          {/* Izquierda: Titular principal con Clip Mask + CTAs */}
-          <div className="max-w-3xl space-y-5 sm:space-y-6">
+        <div className="max-w-3xl space-y-5 sm:space-y-6 my-auto">
             <div data-hero-fade className="flex flex-wrap items-center gap-2.5">
               <span
                 data-slide-clip
@@ -375,35 +369,6 @@ export function HeroPromo() {
                 <span>Stock real y asesoramiento directo</span>
               </span>
             </div>
-          </div>
-
-          {/* Controles limpios de navegación del slider full-screen */}
-          <div className="flex items-center gap-2 self-start lg:self-end bg-[#111111]/80 backdrop-blur-xs border border-white/15 px-2.5 py-2 rounded-lg shrink-0">
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-label={paused ? 'Reanudar slider' : 'Pausar slider'}
-              className="w-9 h-9 rounded-md bg-white/10 text-[#FFFFFF] inline-flex items-center justify-center hover:bg-[#FFC900] hover:text-[#111111] transition-colors cursor-pointer"
-            >
-              {paused ? <LuPlay size={14} /> : <LuPause size={14} />}
-            </button>
-            <button
-              type="button"
-              onClick={prevSlide}
-              aria-label="Imagen anterior"
-              className="w-9 h-9 rounded-md bg-white/10 text-[#FFFFFF] inline-flex items-center justify-center hover:bg-[#FFC900] hover:text-[#111111] transition-colors cursor-pointer"
-            >
-              <LuChevronLeft size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={nextSlide}
-              aria-label="Siguiente imagen"
-              className="w-9 h-9 rounded-md bg-[#FFC900] text-[#111111] inline-flex items-center justify-center hover:bg-[#FFFFFF] transition-colors cursor-pointer"
-            >
-              <LuChevronRight size={16} />
-            </button>
-          </div>
         </div>
 
         {/* Barra inferior de selector de las 3 imágenes + accesos por rubro */}
